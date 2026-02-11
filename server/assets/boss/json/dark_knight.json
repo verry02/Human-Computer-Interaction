@@ -1,0 +1,36 @@
+{
+    "boss_level": {
+        "initial_fen": "8/k5P1/8/8/8/8/6BR/K7 w - - 0 1",
+        "steps": [
+            {
+                "step": 1,
+                "text": "Our little soldier on g7 has reached the end of its journey! Move it to g8 and promote it to a Queen.",
+                "expected_move": "g8=Q",
+                "black_reply": "Kb6"
+            },
+            {
+                "step": 2,
+                "text": "Great! Now use your new Queen to control the center: move it to the d5 square.",
+                "expected_move": "Qd5",
+                "black_reply": "Kc7"
+            },
+            {
+                "step": 3,
+                "text": "Rooxette the Rook needs to join the action. Move her to h7 to cut off the enemy King's escape on the 7th rank!",
+                "expected_move": "Rh7+",
+                "black_reply": "Kb6"
+            },
+            {
+                "step": 4,
+                "text": "The enemy King moved back to b6. Tighten the trap by moving the Rook to b7!",
+                "expected_move": "Rb7+",
+                "black_reply": "Ka6"
+            },
+            {
+                "step": 5,
+                "text": "The King is trapped on a6! Use Bishoppy the Bishop: slide along the diagonal to f1 to deliver Checkmate!",
+                "expected_move": "Bf1#"
+            }
+        ]
+    }
+}

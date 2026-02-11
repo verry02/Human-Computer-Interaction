@@ -1,0 +1,186 @@
+.level-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 39.3vw;
+    /* Increased from 140px */
+    height: 39.3vw;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 2.5D Diamond Shape */
+.level-node {
+    width: 27vw;
+    /* Increased from 90px */
+    height: 27vw;
+    border-radius: 4.9vw;
+    transform: rotate(45deg);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Content needs to be rotated back so it's upright */
+.node-content {
+    transform: rotate(-45deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.level-number {
+    font-size: 2rem;
+    /* Larger font */
+    font-weight: 800;
+}
+
+/* --- STATES --- */
+
+/* COMPLETED */
+.level-node.completed {
+    background-color: var(--level-completed-bg);
+    box-shadow: 1.5vw 1.5vw 0px var(--level-completed-shadow);
+    color: white;
+}
+
+.level-node.completed .level-number {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* LOCKED */
+.level-node.locked {
+    background-color: rgba(226, 232, 240, 0.6);
+    box-shadow: 1vw 1vw 0px rgba(148, 163, 184, 0.3);
+    color: var(--level-locked-icon);
+    pointer-events: none;
+}
+
+/* CURRENT */
+.level-node.current {
+    background-color: var(--level-current-bg);
+    border: 1vw solid var(--level-current-border);
+    box-shadow: 0 0 6vw rgba(79, 70, 229, 0.5), 1.5vw 1.5vw 0px #CBD5E1;
+    color: var(--text-main);
+}
+
+/* BOSS */
+.level-node.boss-node {
+    width: 34.4vw;
+    height: 34.4vw;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    transform: none;
+    /* No rotation for the image container */
+    border-radius: 0;
+    position: relative;
+    /* Context for absolute positioning */
+}
+
+/* The Platform Image */
+.boss-platform {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* The Boss Character */
+.boss-character {
+    position: absolute;
+    /* Adjust these based on visual fit */
+    width: 140%;
+    height: auto;
+    bottom: 30%;
+    /* Move up to stand on platform */
+    right: -22%;
+    /* Center horizontally */
+    z-index: 2;
+    filter: drop-shadow(0 1vw 1vw rgba(0, 0, 0, 0.4));
+}
+
+/* Active Press Effect */
+.level-node:active,
+.level-node:focus {
+    transform: rotate(45deg) translate(0.7vw, 0.7vw);
+    box-shadow: 0.7vw 0.7vw 0px var(--level-completed-shadow);
+    outline: none !important;
+}
+
+.level-node {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.level-node.boss-node:active,
+.level-node.boss-node:focus {
+    transform: none;
+    box-shadow: none;
+    animation: shake 0.3s;
+    outline: none !important;
+    border: none !important;
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(-2px, 2px);
+    }
+
+    50% {
+        transform: translate(2px, -2px);
+    }
+
+    75% {
+        transform: translate(-2px, 2px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+.level-node.current:active {
+    box-shadow: 0 0 2.5vw rgba(79, 70, 229, 0.2), 0.7vw 0.7vw 0px #CBD5E1;
+}
+
+/* --- CHARACTER --- */
+.character-container {
+    position: absolute;
+    top: -12.3vw;
+    /* Shift up more for larger size */
+    z-index: 20;
+    pointer-events: none;
+}
+
+.character-fallback {
+    font-size: 6rem;
+    filter: drop-shadow(0 1vw 1vw rgba(0, 0, 0, 0.2));
+    margin-bottom: -6.1vw;
+}
+
+.character-img {
+    width: 44.2vw;
+    /* Even Larger Character */
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 1.2vw 3.7vw rgba(0, 0, 0, 0.3));
+    margin-bottom: -9.8vw;
+    /* More overlap */
+}

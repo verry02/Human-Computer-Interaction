@@ -1,0 +1,104 @@
+{
+    "scene": [
+        {
+            "scena": 1,
+            "immagine": "/assets/lessons/5/1.png",
+            "audio_path": "/assets/lessons/5/audio/1.mp3",
+            "testo": "Hello friends! I'm Bishoppy! I'm the cousin Queenie mentioned. Do you like my pointy hat? I may look serious, but I'm the fastest dancer on the diagonals!",
+            "fen": "8/8/8/8/4B3/8/8/8 w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 2,
+            "immagine": "/assets/lessons/5/2.png",
+            "audio_path": "/assets/lessons/5/audio/2.mp3",
+            "testo": "I have a very special way of moving: I only walk on slanted roads called diagonals! I slide like I'm on a ski slope, always staying on the same color!",
+            "fen": "8/8/8/8/4B3/8/8/8 w - - 0 1",
+            "pgn": "Bh7 Be4 Bb1 Be4 Bh1 Ba8 Be4"
+        },
+        {
+            "scena": 3,
+            "immagine": "/assets/lessons/5/3.png",
+            "audio_path": "/assets/lessons/5/audio/3.mp3",
+            "testo": "Look closely! If I start on a white square, I'll stay on white squares forever. If I start on a dark one, I'm the king of the dark roads. We never change colors!",
+            "fen": "8/8/8/8/3BB3/8/8/8 w - - 0 1",
+            "pgn": "Bc2 Bg6 Bb1 Ba7 Bg1 Bc5"
+        },
+        {
+            "scena": 4,
+            "immagine": "/assets/lessons/5/4.png",
+            "audio_path": "/assets/lessons/5/audio/4.mp3",
+            "testo": "I can go as far as I want in one move, as long as the path is clear. If an enemy stands in my way on my diagonal... Zap! I capture it and take its place!",
+            "fen": "8/4P3/8/2p5/8/B7/8/8 w - - 0 1",
+            "pgn": "Bxc5"
+        },
+        {
+            "scena": 5,
+            "immagine": "/assets/lessons/5/5.png",
+            "audio_path": "/assets/lessons/5/audio/5.mp3",
+            "testo": "But just like Rooxette and Queenie, I have a weakness: I can't jump over other pieces. If someone is blocking my diagonal, I have to wait my turn!",
+            "fen": "8/4P3/8/2B5/8/8/8/8 w - - 0 1",
+            "pgn": "Bd6"
+        },
+        {
+            "scena": 6,
+            "immagine": "/assets/lessons/5/6.png",
+            "audio_path": "/assets/lessons/5/audio/6.mp3",
+            "testo": "Final riddle: If I am on a dark square, can I ever visit my friend who is standing on a white square? What do you think?",
+            "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+            "pgn": ""
+        }
+    ],
+    "exercises": [
+        {
+            "domanda": "In what direction does Bishoppy the Bishop move?",
+            "opzioni": [
+                "Straight forward and backward",
+                "Only sideways",
+                "Only on slanted lines called diagonals",
+                "In an L-shape"
+            ],
+            "risposta_esatta": "Only on slanted lines called diagonals",
+            "spiegazione": "Bishoppy loves diagonals! He slides across the board but only along the slanted paths of the same color."
+        },
+        {
+            "domanda": "If a Bishop starts on a dark square, can it ever move to a white square?",
+            "opzioni": [
+                "Yes, if it jumps over another piece",
+                "No, it stays on the same color for the whole game",
+                "Yes, but only to capture an enemy",
+                "Only during its first move"
+            ],
+            "risposta_esatta": "No, it stays on the same color for the whole game",
+            "spiegazione": "Bishops are 'color-bound'. If they start on a dark road, they stay on dark roads forever!"
+        },
+        {
+            "domanda": "Can the Bishop jump over a teammate that is blocking its path?",
+            "opzioni": [
+                "No, it must stop or take a different path",
+                "Yes, it's a super jumper",
+                "Only if the Queen helps",
+                "Only if it's moving backwards"
+            ],
+            "risposta_esatta": "No, it must stop or take a different path",
+            "spiegazione": "Just like the Rook and the Queen, the Bishop cannot jump. If the road is blocked, its move ends there!"
+        },
+        {
+            "domanda": "Can the White Bishop capture the Black Pawn on c5 in this position?",
+            "opzioni": [
+                "No, because the pawn is on a dark square",
+                "No, because the path is blocked by a friend",
+                "Yes, by sliding diagonally to c5",
+                "Only if the pawn moves first"
+            ],
+            "risposta_esatta": "No, because the path is blocked by a friend",
+            "fen": "8/8/8/3P4/4B3/8/8/8 w - - 0 1",
+            "highlights": [
+                "e4",
+                "d5",
+                "c6"
+            ],
+            "spiegazione": "In this specific case, no! The White Pawn on d5 is blocking Bishoppy's path to the squares further down that diagonal."
+        }
+    ]
+}

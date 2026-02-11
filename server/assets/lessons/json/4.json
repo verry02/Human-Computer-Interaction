@@ -1,0 +1,103 @@
+{
+    "scene": [
+        {
+            "scena": 1,
+            "immagine": "/assets/lessons/4/1.png",
+            "audio_path": "/assets/lessons/4/audio/1.mp3",
+            "testo": "Make way for Queenie the Queen! Hello everyone, I am the most powerful piece on the entire board. I have the strength of a Rook and the speed of my cousin, the Bishop!",
+            "fen": "8/8/8/8/4Q3/8/8/8 w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 2,
+            "immagine": "/assets/lessons/4/2.png",
+            "audio_path": "/assets/lessons/4/audio/2.mp3",
+            "testo": "I can move in any straight line! Just like Rooxette, I can go forward, backward, and side to side as far as I want. No road is too long for me!",
+            "fen": "8/8/8/4Q3/8/8/8/8 w - - 0 1",
+            "pgn": "Qe7 Qe2 Qh2 Qa2"
+        },
+        {
+            "scena": 3,
+            "immagine": "/assets/lessons/4/3.png",
+            "audio_path": "/assets/lessons/4/audio/3.mp3",
+            "testo": "But wait, there's more! I can also move diagonally, just like the Bishop. You haven't met him yet, but don't worry—you'll get to know that pointy-hatted fellow very soon!",
+            "fen": "8/8/8/4Q3/8/8/8/8 w - - 0 1",
+            "pgn": "Qg7 Qc3 Qe1 Qa5"
+        },
+        {
+            "scena": 4,
+            "immagine": "/assets/lessons/4/4.png",
+            "audio_path": "/assets/lessons/4/audio/4.mp3",
+            "testo": "Because I am so powerful, I am the best at defending my King and attacking the enemy. When I move, the whole board watches in awe!",
+            "fen": "k7/8/8/3p4/4Q3/8/8/K7 w - - 0 1",
+            "pgn": "Qxd5+"
+        },
+        {
+            "scena": 5,
+            "immagine": "/assets/lessons/4/5.png",
+            "audio_path": "/assets/lessons/4/audio/5.mp3",
+            "testo": "I can go anywhere, but I still have one limit: just like Rooxette, I cannot jump over other pieces. I need a clear path to show off my speed!",
+            "fen": "k7/8/2p5/8/4P3/8/8/K6Q w - - 0 1",
+            "pgn": "Qf3"
+        },
+        {
+            "scena": 6,
+            "immagine": "/assets/lessons/4/6.png",
+            "audio_path": "/assets/lessons/4/audio/6.mp3",
+            "testo": "Final riddle: I move like a mix of two pieces. One is Rooxette the Rook... do you remember the name of the other one who moves on diagonals? We'll meet him in the next lessons!",
+            "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+            "pgn": ""
+        }
+    ],
+    "exercises": [
+        {
+            "domanda": "Why is Queenie the Queen considered the most powerful piece?",
+            "opzioni": [
+                "Because she can jump over any piece",
+                "Because she moves like a Rook and a Bishop combined",
+                "Because she is the only piece that can win the game",
+                "Because she can move in an L-shape"
+            ],
+            "risposta_esatta": "Because she moves like a Rook and a Bishop combined",
+            "spiegazione": "Queenie is super strong because she can slide in any straight direction—forward, backward, sideways, and even diagonally!"
+        },
+        {
+            "domanda": "In which direction CAN'T the Queen move?",
+            "opzioni": [
+                "Diagonally",
+                "Sideways",
+                "Forward and Backward",
+                "In an L-shape"
+            ],
+            "risposta_esatta": "In an L-shape",
+            "spiegazione": "The Queen can go almost everywhere, but she cannot copy the Knight's special L-shaped jump!"
+        },
+        {
+            "domanda": "What happens if a friendly piece is blocking the Queen's diagonal path?",
+            "opzioni": [
+                "She jumps over it",
+                "She must stop before reaching it",
+                "She captures her own piece",
+                "She moves to a different board"
+            ],
+            "risposta_esatta": "She must stop before reaching it",
+            "spiegazione": "Just like the Rook, the Queen cannot jump. If the road is blocked, she has to stop or choose a different path."
+        },
+        {
+            "domanda": "Can the White Queen capture the Black Pawn on e5 in this position?",
+            "opzioni": [
+                "Yes, she can capture it",
+                "No, because it is on a diagonal",
+                "No, because the path is blocked",
+                "Only if the Pawn moves first"
+            ],
+            "risposta_esatta": "Yes, she can capture it",
+            "fen": "8/8/8/4p3/4Q3/8/8/8 w - - 0 1",
+            "highlights": [
+                "e4",
+                "e5"
+            ],
+            "spiegazione": "Yes! The Black Pawn is directly in front of Queenie on the same column, so she can capture it by moving straight forward."
+        }
+    ]
+}

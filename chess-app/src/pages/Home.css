@@ -1,0 +1,123 @@
+.levels-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 7.4vw 0 24.6vw;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Logic for vertical overlap (Negative Gap) */
+.levels-container>div {
+    margin-bottom: -15.2vw;
+    position: relative;
+}
+
+/* Alignment logic */
+.align-left {
+    align-self: center;
+    transform: translateX(-21vw);
+}
+
+.align-right {
+    align-self: center;
+    transform: translateX(21vw);
+}
+
+.align-center {
+    align-self: center;
+}
+
+/* Custom override for Boss levels aligned right */
+.boss-container.align-right {
+    transform: translateX(24.6vw);
+}
+
+/* Start Next Button Container */
+.start-next-container {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    min-width: 180px;
+    z-index: 80;
+}
+
+.btn-cta {
+    width: 100%;
+    max-width: 240px;
+}
+
+/* Page Structure */
+.home-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header Structure */
+.page-header {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.5rem 0.5rem;
+    margin-bottom: 0;
+    /* Remove bottom margin */
+    width: 100%;
+    background-color: var(--bg-app);
+    /* Opaque background */
+    z-index: 100;
+    flex-shrink: 0;
+    /* Don't shrink */
+}
+
+.header-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    min-height: 44px;
+}
+
+/* Spacer to balance the info button on the right */
+.header-spacer-left {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+/* Title centered */
+.header-top-row .app-title {
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Info button on the right */
+.header-info-btn {
+    flex-shrink: 0;
+}
+
+.header-bottom-row {
+    display: flex;
+    justify-content: flex-end;
+    /* Align right */
+    width: 100%;
+}
+
+.app-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1;
+    margin: 0;
+}
+
+/* Modal Helper */
+.boss-skip-modal {
+    text-align: center;
+}

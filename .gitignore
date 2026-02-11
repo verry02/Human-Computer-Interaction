@@ -1,0 +1,29 @@
+# General
+.DS_Store
+Thumbs.db
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Flask
+instance/
+.webassets-cache
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.npm
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp

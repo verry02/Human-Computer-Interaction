@@ -1,0 +1,141 @@
+{
+    "scene": [
+        {
+            "scena": 1,
+            "immagine": "/assets/lessons/1/1.png",
+            "audio_path": "/assets/lessons/1/audio/1.mp3",
+            "testo": "Hello everyone, little champions! Today I will explain the fantastic world of chess, a game made of kings, queens, and incredible adventures!",
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 2,
+            "immagine": "/assets/lessons/1/2.png",
+            "audio_path": "/assets/lessons/1/audio/2.mp3",
+            "highlights": [
+                "a1",
+                "b1",
+                "c1",
+                "d1",
+                "e1",
+                "f1",
+                "g1",
+                "h1"
+            ],
+            "testo": "This is our map! Under your feet are the letters, ranging from A to H. Imagine them as many lanes of an athletics track!",
+            "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 3,
+            "immagine": "/assets/lessons/1/3.png",
+            "audio_path": "/assets/lessons/1/audio/3.mp3",
+            "highlights": [
+                "a1",
+                "a2",
+                "a3",
+                "a4",
+                "a5",
+                "a6",
+                "a7",
+                "a8"
+            ],
+            "testo": "And on the side there are numbers, from 1 to 8. They are like the floors of a building! By crossing letters and numbers, every square has its own name, so we never get lost!",
+            "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 4,
+            "immagine": "/assets/lessons/1/4.png",
+            "audio_path": "/assets/lessons/1/audio/4.mp3",
+            "highlights": [
+                "e4"
+            ],
+            "testo": "For example, right now I am standing on E4!",
+            "fen": "8/8/8/8/4n3/8/8/8 w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 5,
+            "immagine": "/assets/lessons/1/5.png",
+            "audio_path": "/assets/lessons/1/audio/5.mp3",
+            "testo": "And here is the squad! In the front row are the Pawns: they are our brave little soldiers, always ready to take the field first!",
+            "fen": "8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 6,
+            "immagine": "/assets/lessons/1/6.png",
+            "audio_path": "/assets/lessons/1/audio/6.mp3",
+            "testo": "Behind them are the big pieces: the tall Rooks, us jumping Knights, the Bishops with the little pointy hats, and the very powerful Queen, who is the strongest of all!",
+            "fen": "rnbq1bnr/8/8/8/8/8/8/RNBQ1BNR w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 7,
+            "immagine": "/assets/lessons/1/7.png",
+            "audio_path": "/assets/lessons/1/audio/7.mp3",
+            "testo": "And finally, here he is: the King. He is the most important piece. If he is in danger, the whole team must run to save him, because he is our treasure!",
+            "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 8,
+            "immagine": "/assets/lessons/1/8.png",
+            "audio_path": "/assets/lessons/1/audio/8.mp3",
+            "testo": "Our ultimate goal is only one: to achieve Checkmate! It means ambushing the enemy King and trapping him in a corner so well that he can no longer escape. When that happens... the game is won!",
+            "fen": "k7/2Q5/8/8/8/8/8/1R5K w - - 0 1",
+            "pgn": "1. Rb8#"
+        }
+    ],
+    "exercises": [
+        {
+            "domanda": "What are the 'lanes' of the chessboard called that go from letter A to letter H?",
+            "opzioni": [
+                "Ranks",
+                "Columns",
+                "Diagonals",
+                "Floors"
+            ],
+            "risposta_esatta": "Columns",
+            "spiegazione": "Columns are the vertical lines of the chessboard identified by letters from A to H, just like lanes on a track. Tecnically they are called 'files'."
+        },
+        {
+            "domanda": "Which is the most important piece of the team, the one Sir Gallop calls a 'treasure' to protect?",
+            "opzioni": [
+                "The Queen",
+                "The Rook",
+                "The King",
+                "The Pawn"
+            ],
+            "risposta_esatta": "The King",
+            "spiegazione": "The King is the vital piece: if captured or trapped in checkmate, the game ends immediately."
+        },
+        {
+            "domanda": "What does 'Checkmate' mean?",
+            "opzioni": [
+                "Capturing all opponent's pawns",
+                "Trapping the enemy King so he cannot escape",
+                "Bringing a Knight to the center of the board",
+                "Jumping over enemy pieces with Sir Gallop"
+            ],
+            "risposta_esatta": "Trapping the enemy King so he cannot escape",
+            "spiegazione": "Checkmate is the ultimate goal of the game and happens when the opponent's King is under attack and has no way to save himself."
+        },
+        {
+            "domanda": "What is the highlighted square?",
+            "opzioni": [
+                "e1",
+                "e5",
+                "f3",
+                "g2"
+            ],
+            "risposta_esatta": "f3",
+            "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+            "highlights": [
+                "f3"
+            ],
+            "spiegazione": "The highlighted square is f3. Remember, you have to cross the column letter with the rank number!"
+        }
+    ]
+}

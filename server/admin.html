@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChessToria Admin Panel</title>
+    <style>
+        :root {
+            --bg-color: #1e293b;
+            --sidebar-bg: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #3b82f6;
+            --danger-color: #ef4444;
+            --border-color: #334155;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .nav-links li {
+            margin-bottom: 10px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: var(--border-color);
+            color: white;
+        }
+
+        .lesson-list {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .lesson-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background-color: #1e293b;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lesson-item:hover,
+        .lesson-item.active {
+            border-color: var(--accent-color);
+            background-color: #334155;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: var(--border-color);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .card {
+            background-color: #334155;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-header h4 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #94a3b8;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            background-color: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: white;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background-color: var(--bg-color);
+            padding: 30px;
+            border-radius: 12px;
+            width: 500px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background: #3b82f6;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>ChessToria Admin</h2>
+        <ul class="nav-links">
+            <li><a onclick="showSection('profiles')" class="active">User Profiles</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div id="profilesSection">
+            <div class="section-header">
+                <h1>User Profiles</h1>
+                <button class="btn btn-primary" onclick="openModal('profileModal')">Create Profile</button>
+            </div>
+            <div id="profileList">
+                <!-- Profile List -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Profile Modal -->
+    <div id="profileModal" class="modal-overlay">
+        <div class="modal">
+            <h2>Create New Profile</h2>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="profileUsername" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="profilePassword" placeholder="Password">
+            </div>
+            <div class="form-group">
+                <label>Checkpoint (Level Number)</label>
+                <input type="number" id="profileCheckpoint" value="1">
+            </div>
+            <div class="form-group">
+                <label>Nationality (Code)</label>
+                <input type="text" id="profileNationality" placeholder="e.g., IT">
+            </div>
+            <div class="form-group">
+                <label>Current ELO</label>
+                <input type="number" id="profileElo" value="200">
+            </div>
+            <div class="form-group">
+                <label>Initial ELO Date (Optional)</label>
+                <input type="datetime-local" id="profileEloDate">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('profileModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createProfile()">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal-overlay">
+        <div class="modal" style="width: 600px;">
+            <h2>ELO History <span id="historyUsername" class="badge"></span></h2>
+
+            <div
+                style="max-height: 300px; overflow-y: auto; margin-bottom: 20px; background: #0f172a; padding: 10px; border-radius: 6px;">
+                <table style="width: 100%; border-collapse: collapse; color: #cbd5e1;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid #334155;">
+                            <th style="padding: 8px;">Date</th>
+                            <th style="padding: 8px;">ELO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyList">
+                        <!-- Items -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card" style="padding: 15px; background: #334155;">
+                <h4 style="margin-top: 0;">Add Entry</h4>
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label style="display: block; font-size: 0.8rem; margin-bottom: 4px;">New ELO</label>
+                        <input type="number" id="newEloValue" placeholder="e.g. 1200"
+                            style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #475569; background: #1e293b; color: white;">
+                    </div>
+                    <div style="flex: 1.5;">
+                        <label style="display: block; font-size: 0.8rem; margin-bottom: 4px;">Date</label>
+                        <input type="datetime-local" id="newEloDate"
+                            style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #475569; background: #1e293b; color: white;">
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button class="btn btn-primary" onclick="addHistoryEntry()">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('historyModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tournament Result Modal -->
+    <div id="resultModal" class="modal-overlay">
+        <div class="modal" style="width: 500px;">
+            <h2>Assign Tournament Result <span id="resultUsername" class="badge"></span></h2>
+
+            <div class="form-group">
+                <label>Select Tournament</label>
+                <select id="resultTournamentId">
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Position (Power of 2)</label>
+                <select id="resultPosition">
+                    <option value="0">1st Place (Winner)</option>
+                    <option value="1">Top 2 (Finalist)</option>
+                    <option value="2">Top 4 (Semifinalist)</option>
+                    <option value="3">Top 8</option>
+                    <option value="4">Top 16</option>
+                    <option value="5">Top 32</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('resultModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitTournamentResult()">Assign Result</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin;
+
+        // --- Navigation ---
+        function showSection(section) {
+            document.getElementById('profilesSection').style.display = section === 'profiles' ? 'block' : 'none';
+
+            if (section === 'profiles') {
+                fetchProfiles();
+            }
+        }
+
+        // --- Profile Management ---
+        async function fetchProfiles() {
+            const res = await fetch(`${API_URL}/profile/all`);
+            if (res.ok) {
+                const profiles = await res.json();
+                renderProfileList(profiles);
+            }
+        }
+
+        function renderProfileList(profiles) {
+            const list = document.getElementById('profileList');
+            if (profiles.length === 0) return list.innerHTML = '<p>No profiles found.</p>';
+            list.innerHTML = profiles.map(p => `
+                <div>
+                    <strong>${p.username}</strong> 
+                    <br>
+                    <span style="color:#aaa; font-size:0.9em;">
+                        Lvl: ${p.checkpoint} | ELO: ${p.current_elo} | Nat: ${p.nationality || 'N/A'}
+                    </span>
+                </div>
+                <div>
+                    <button class="btn btn-secondary" style="margin-right: 5px;" onclick="openHistoryModal(${p.id_profile}, '${p.username}')">History</button>
+                    <button class="btn btn-secondary" style="margin-right: 5px;" onclick="openResultModal(${p.id_profile}, '${p.username}')">Assign Result</button>
+                    <button class="btn btn-danger" onclick="deleteProfile(${p.id_profile})">Delete</button>
+                </div>
+            </div>
+           `).join('');
+        }
+
+        async function createProfile() {
+            const username = document.getElementById('profileUsername').value;
+            const password = document.getElementById('profilePassword').value;
+            const checkpoint = parseInt(document.getElementById('profileCheckpoint').value);
+            const nationality = document.getElementById('profileNationality').value || null;
+            const current_elo = parseInt(document.getElementById('profileElo').value) || 200;
+            const elo_timestamp = document.getElementById('profileEloDate').value || null;
+
+            if (!username || !password) return alert('Username and password required');
+
+            await fetch(`${API_URL}/profile/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username,
+                    password,
+                    checkpoint,
+                    nationality,
+                    elo: current_elo,
+                    elo_timestamp: elo_timestamp
+                })
+            });
+
+            closeModal('profileModal');
+            fetchProfiles();
+        }
+
+        async function deleteProfile(id) {
+            if (!confirm('Delete this user?')) return;
+            await fetch(`${API_URL}/profile/${id}`, { method: 'DELETE' });
+            fetchProfiles();
+        }
+
+        // --- History Logic ---
+        let currentHistoryProfileId = null;
+
+        async function openHistoryModal(profileId, username) {
+            currentHistoryProfileId = profileId;
+            document.getElementById('historyUsername').textContent = username;
+            document.getElementById('newEloValue').value = '';
+            document.getElementById('newEloDate').value = '';
+
+            await fetchHistory(profileId);
+            openModal('historyModal');
+        }
+
+        async function fetchHistory(profileId) {
+            const res = await fetch(`${API_URL}/profile/${profileId}/elo-history`); // Note: need to make sure this route exists or update it
+            // Actually the route is GET /profile/<id>/elo-history
+            if (res.ok) {
+                const history = await res.json();
+                renderHistoryList(history);
+            }
+        }
+
+        function renderHistoryList(history) {
+            const list = document.getElementById('historyList');
+            if (history.length === 0) return list.innerHTML = '<tr><td colspan="2" style="padding:10px; text-align:center;">No history</td></tr>';
+
+            // Sort by date desc
+            const sorted = [...history].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            list.innerHTML = sorted.map(h => `
+                <tr style="border-bottom: 1px solid #1e293b;">
+                    <td style="padding: 8px;">${new Date(h.timestamp).toLocaleString()}</td>
+                    <td style="padding: 8px;"><strong>${h.elo}</strong></td>
+                </tr>
+            `).join('');
+        }
+
+        async function addHistoryEntry() {
+            const elo = parseInt(document.getElementById('newEloValue').value);
+            const date = document.getElementById('newEloDate').value;
+
+            if (!elo) return alert("ELO value required");
+
+            const payload = { elo };
+            if (date) payload.timestamp = date; // Backend expects ISO string, input produces almost ISO (YYYY-MM-DDTHH:MM)
+
+            await fetch(`${API_URL}/profile/${currentHistoryProfileId}/elo-history`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            fetchHistory(currentHistoryProfileId);
+            // also refresh profile list to show latest
+            fetchProfiles();
+        }
+
+        // --- Tournament Result Logic ---
+        let currentResultProfileId = null;
+
+        async function openResultModal(profileId, username) {
+            currentResultProfileId = profileId;
+            document.getElementById('resultUsername').textContent = username;
+
+            // Fetch tournaments to populate select
+            const res = await fetch(`${API_URL}/tournament/`);
+            if (res.ok) {
+                const tournaments = await res.json();
+                const select = document.getElementById('resultTournamentId');
+                select.innerHTML = '<option value="">Select Tournament...</option>';
+
+                tournaments.filter(t => t.status === 'concluso').forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = t.id_tournament;
+                    opt.textContent = `${t.name} (${new Date(t.start_date).toLocaleDateString()})`;
+                    select.appendChild(opt);
+                });
+            }
+
+            openModal('resultModal');
+        }
+
+        async function submitTournamentResult() {
+            const id_tournament = document.getElementById('resultTournamentId').value;
+            const position = parseInt(document.getElementById('resultPosition').value);
+
+            if (!id_tournament) return alert("Please select a tournament");
+
+            await fetch(`${API_URL}/profile/${currentResultProfileId}/tournament-result`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    id_tournament: parseInt(id_tournament),
+                    position: position
+                })
+            });
+
+            closeModal('resultModal');
+            alert("Result assigned successfully!");
+        }
+
+        // --- Common Modal Logic ---
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Initialize
+        fetchProfiles();
+    </script>
+</body>
+
+</html>

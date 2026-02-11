@@ -1,0 +1,104 @@
+{
+    "scene": [
+        {
+            "scena": 1,
+            "immagine": "/assets/lessons/3/1.png",
+            "audio_path": "/assets/lessons/3/audio/1.mp3",
+            "testo": "Hi everyone! I'm Rooxette, your Rook friend! Do you see my castle-shaped crown? I am strong and solid, and today I'll teach you how I move on the chessboard!",
+            "fen": "8/8/8/8/4R3/8/8/8 w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 2,
+            "immagine": "/assets/lessons/3/2.png",
+            "audio_path": "/assets/lessons/3/audio/2.mp3",
+            "testo": "I move in a very organized way: only in straight lines! I can go forward and backward as much as I want, just like a train on its tracks!",
+            "fen": "8/8/8/8/8/8/8/4R3 w - - 0 1",
+            "pgn": "Re8 Re1"
+        },
+        {
+            "scena": 3,
+            "immagine": "/assets/lessons/3/3.png",
+            "audio_path": "/assets/lessons/3/audio/3.mp3",
+            "testo": "And that's not all! I can also slide sideways, to the right and to the left. Imagine the board is made of many straight roads: I can travel them all to the end!",
+            "fen": "8/8/8/R7/8/8/8/8 w - - 2 2",
+            "pgn": "Rh5 Ra5"
+        },
+        {
+            "scena": 4,
+            "immagine": "/assets/lessons/3/4.png",
+            "audio_path": "/assets/lessons/3/audio/4.mp3",
+            "testo": "If an enemy piece is on my straight path, I can capture it! I stop exactly on its square and... the spot is now mine!",
+            "fen": "8/8/4p3/8/8/8/8/4R3 w - - 0 1",
+            "pgn": "Rxe6"
+        },
+        {
+            "scena": 5,
+            "immagine": "/assets/lessons/3/5.png",
+            "audio_path": "/assets/lessons/3/audio/5.mp3",
+            "testo": "But be careful: I cannot jump over other pieces! If a friend or an enemy is in my way, I must stop or capture them. I'm not a jumper!",
+            "fen": "8/8/8/8/4P3/8/8/4R3 w - - 0 1",
+            "pgn": "Re3"
+        },
+        {
+            "scena": 6,
+            "immagine": "/assets/lessons/3/6.png",
+            "audio_path": "/assets/lessons/3/audio/6.mp3",
+            "testo": "I also have a special power called 'Castling'! I can make a magic jump together with my King to keep him safe inside my castle. We are an unbeatable team!",
+            "fen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1",
+            "pgn": "O-O"
+        }
+    ],
+    "exercises": [
+        {
+            "domanda": "In which directions can Rooxette the Rook move?",
+            "opzioni": [
+                "Only diagonally",
+                "Only forward",
+                "Straight forward, backward, and sideways",
+                "In an L-shape"
+            ],
+            "risposta_esatta": "Straight forward, backward, and sideways",
+            "spiegazione": "The Rook is like a train: it moves as far as it wants in any straight direction (horizontal or vertical)."
+        },
+        {
+            "domanda": "Can the Rook jump over other pieces?",
+            "opzioni": [
+                "Yes, always",
+                "No, it must stop or capture what's in its path",
+                "Only if it's a friendly piece",
+                "Only during the first move"
+            ],
+            "risposta_esatta": "No, it must stop or capture what's in its path",
+            "spiegazione": "Unlike the Knight, the Rook cannot jump. If someone is blocking the road, the Rook has to wait or capture the enemy."
+        },
+        {
+            "domanda": "What is the special move Rooxette does with the King called?",
+            "opzioni": [
+                "Promotion",
+                "En Passant",
+                "Castling",
+                "Super Jump"
+            ],
+            "risposta_esatta": "Castling",
+            "spiegazione": "Castling is a special move where the King and the Rook work together to bring the King to safety!"
+        },
+        {
+            "domanda": "Can Rooxette capture the black pawn in this position?",
+            "opzioni": [
+                "No, because the pawn is too far",
+                "No, because the white pawn is blocking the way",
+                "Yes, in one move",
+                "Yes, but only diagonally"
+            ],
+            "risposta_esatta": "No, because the white pawn is blocking the way",
+            "fen": "8/3p4/8/8/3P4/8/8/3R4 w - - 0 1",
+            "highlights": [
+                "d1",
+                "d4",
+                "d7"
+            ],
+            "spiegazione": "Rooxette cannot capture the black pawn on d7 because her friend, the white pawn on d4, is blocking the straight path!"
+        }
+    ]
+}

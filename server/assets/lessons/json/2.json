@@ -1,0 +1,104 @@
+{
+    "scene": [
+        {
+            "scena": 1,
+            "immagine": "/assets/lessons/2/1.png",
+            "audio_path": "/assets/lessons/2/audio/1.mp3",
+            "testo": "Hello everyone! I'm Pawny, your little chess soldier! Today I'm going to show you all my special moves. I might be small, but I'm full of surprises!",
+            "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+            "pgn": ""
+        },
+        {
+            "scena": 2,
+            "immagine": "/assets/lessons/2/2.png",
+            "audio_path": "/assets/lessons/2/audio/2.mp3",
+            "testo": "When I am on my starting square, I have a special choice: I can move FORWARD by ONE single step, or I can make a super jump of TWO squares! It's up to you to decide!",
+            "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+            "pgn": "e4"
+        },
+        {
+            "scena": 3,
+            "immagine": "/assets/lessons/2/3.png",
+            "audio_path": "/assets/lessons/2/audio/3.mp3",
+            "testo": "But remember: after that first move, I can only move forward one square at a time. No more super jumps until the next game!",
+            "fen": "4k3/8/8/8/4P3/8/8/4K3 w - - 0 1",
+            "pgn": "e5"
+        },
+        {
+            "scena": 4,
+            "immagine": "/assets/lessons/2/4.png",
+            "audio_path": "/assets/lessons/2/audio/4.mp3",
+            "testo": "Here's my secret power! I move straight, but when I see an enemy, I capture it DIAGONALLY! Take that!",
+            "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+            "pgn": "exd5"
+        },
+        {
+            "scena": 5,
+            "immagine": "/assets/lessons/2/5.png",
+            "audio_path": "/assets/lessons/2/audio/5.mp3",
+            "testo": "This is a super tricky move called 'En Passant'. If an enemy pawn tries to run past me by jumping two squares right next to me, I can still capture it as if it only moved one! It's like a ghost capture!",
+            "fen": "4k3/4p3/8/5P2/8/8/8/4K3 b - - 0 1",
+            "pgn": "e5 fxe6"
+        },
+        {
+            "scena": 6,
+            "immagine": "/assets/lessons/2/6.png",
+            "audio_path": "/assets/lessons/2/audio/6.mp3",
+            "testo": "And here's my biggest dream! If I reach the very last square on the other side of the board, I get a Promotion! I can transform into a super powerful Queen, a Rook, a Bishop, or even a Knight!",
+            "fen": "8/2PPPP2/8/8/8/8/8/8 w - - 0 1",
+            "pgn": "f8=Q e8=R d8=B c8=N"
+        }
+    ],
+    "exercises": [
+        {
+            "domanda": "How many squares can a Pawn move on its very first move?",
+            "opzioni": [
+                "Only 1 square",
+                "Only 2 squares",
+                "Either 1 or 2 squares",
+                "Any number of squares"
+            ],
+            "risposta_esatta": "Either 1 or 2 squares",
+            "spiegazione": "On its starting square, a Pawn has the special ability to choose between moving forward one step or making a double jump of two squares!"
+        },
+        {
+            "domanda": "How does a Pawn capture an enemy piece?",
+            "opzioni": [
+                "Straight forward",
+                "Diagonally forward",
+                "Sideways",
+                "It jumps over them"
+            ],
+            "risposta_esatta": "Diagonally forward",
+            "spiegazione": "Pawns are unique: they move straight but capture enemy pieces that are one square away diagonally!"
+        },
+        {
+            "domanda": "What happens when a Pawn reaches the last square on the opposite side of the board?",
+            "opzioni": [
+                "It wins the game immediately",
+                "It must stay there forever",
+                "It gets a Promotion to a stronger piece",
+                "It can start moving backwards"
+            ],
+            "risposta_esatta": "It gets a Promotion to a stronger piece",
+            "spiegazione": "This is a Pawn's dream! Upon reaching the end, it can transform into a Queen, Rook, Bishop, or Knight."
+        },
+        {
+            "domanda": "Can the white pawn capture the black pawn in this 'En Passant' position?",
+            "opzioni": [
+                "No, it's impossible",
+                "Yes, by moving to e6",
+                "Yes, by moving to f6",
+                "Only if the King says so"
+            ],
+            "risposta_esatta": "Yes, by moving to e6",
+            "fen": "4k3/8/8/4pP2/8/8/8/4K3 w - e6 0 1",
+            "highlights": [
+                "f5",
+                "e5",
+                "e7"
+            ],
+            "spiegazione": "Since the black pawn just jumped two squares to e5, the white pawn on f5 can capture it 'En Passant' by moving to e6!"
+        }
+    ]
+}
